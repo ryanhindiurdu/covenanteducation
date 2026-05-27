@@ -1,0 +1,658 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+let resources = await getCollection('resources');
+
+// Filter and sort the GPA Playlists
+const gpaPlaylists = resources
+    .filter(r => r.data.type === 'Playlist' && r.data.title.toLowerCase().includes('gpa'))
+    .sort((a, b) => {
+        const aTitle = a.data.title.toLowerCase();
+        const bTitle = b.data.title.toLowerCase();
+        if (aTitle.includes('phase 1')) return -1;
+        if (bTitle.includes('phase 1')) return 1;
+        if (aTitle.includes('phase 2')) return -1;
+        if (bTitle.includes('phase 2')) return 1;
+        if (aTitle.includes('phase 3')) return -1;
+        if (bTitle.includes('phase 3')) return 1;
+        if (aTitle.includes('phase 4')) return -1;
+        if (bTitle.includes('phase 4')) return 1;
+        return 0;
+    });
+
+// Static details for all 6 GPA Phases to showcase the methodology comprehensively
+const gpaPhases = [
+    {
+        num: 1,
+        title: "The Newcomer",
+        hours: "100 hours",
+        vocab: "~500 words",
+        desc: "Building a foundation through active listening. Focus on understanding simple commands, naming objects, and basic non-verbal response activities without the pressure to speak immediately.",
+        activities: [
+            "Total Physical Response (TPR) actions",
+            "Simple picture-pointing and naming",
+            "Focus on sounds, pronunciation, and basic script recognition",
+            "Bilingual interactions with a guide"
+        ],
+        color: "var(--saffron)",
+        playlist: gpaPlaylists.find(p => p.data.title.toLowerCase().includes('phase 1'))
+    },
+    {
+        num: 2,
+        title: "The Emergent Communicator",
+        hours: "150 hours",
+        vocab: "~1,500 words",
+        desc: "Transitioning from pure comprehension to simple expression. You begin constructing basic sentences, sharing short stories, and communicating essential daily life needs.",
+        activities: [
+            "Describing simple action sequences",
+            "Telling short stories using picture series",
+            "Roleplaying everyday conversations (market, directions)",
+            "Expanding basic grammatical structures organically"
+        ],
+        color: "var(--gold)",
+        playlist: gpaPlaylists.find(p => p.data.title.toLowerCase().includes('phase 2'))
+    },
+    {
+        num: 3,
+        title: "The Growing Communicator",
+        hours: "250 hours",
+        vocab: "~4,000 words",
+        desc: "Stepping into real fluency. Learners start describing past and future events, expressing opinions, and understanding longer, more complex narratives.",
+        activities: [
+            "Retelling detailed stories and personal experiences",
+            "Discussing familiar topics (family, occupation, travel) at length",
+            "Reading simple folk tales and children's literature",
+            "Engaging in interactive, spontaneous question-and-answer sessions"
+        ],
+        color: "var(--deep-green)",
+        playlist: gpaPlaylists.find(p => p.data.title.toLowerCase().includes('phase 3'))
+    },
+    {
+        num: 4,
+        title: "The Deepening Communicator",
+        hours: "500 hours",
+        vocab: "~10,000 words",
+        desc: "Bridging the gap between a learner and a native speaker. Focus shifts heavily to high-speed comprehension, idioms, complex arguments, and media consumption.",
+        activities: [
+            "Listening to native conversations and transcribing/analyzing them",
+            "Discussing abstract concepts, values, and cultural values",
+            "Reading news articles, essays, and rich literature",
+            "Debating current issues and historical contexts"
+        ],
+        color: "#2D3142",
+        playlist: gpaPlaylists.find(p => p.data.title.toLowerCase().includes('phase 4'))
+    },
+    {
+        num: 5,
+        title: "Native-to-Native Discourses",
+        hours: "500 hours",
+        vocab: "10,000+ words",
+        desc: "Understanding native speakers talking to other native speakers at normal speed and in natural contexts, without any simplification.",
+        activities: [
+            "Listening to and 'massaging' unedited native conversations",
+            "Watching movies, documentaries, and dramas with native guides",
+            "Exploring idiomatic and humorous speech patterns",
+            "Engaging in deep cultural sharing and worldview exploration"
+        ],
+        color: "#4F5D75",
+        playlist: null // Not in the YouTube channel playlists, standard advanced phase
+    },
+    {
+        num: 6,
+        title: "Self-Sustaining Growth",
+        hours: "Ongoing",
+        vocab: "Continuous",
+        desc: "Achieving full integration. You are a self-sustaining growther, acquiring new vocabulary and cultural nuances naturally through normal life relationships.",
+        activities: [
+            "Independent reading of classical literature and formal texts",
+            "Full social and professional integration in target language environments",
+            "Continuous reflection and personal language refinement",
+            "Contributing back to the language learning community"
+        ],
+        color: "#1C1915",
+        playlist: null
+    }
+];
+---
+
+<Layout title="GPA Methodology & Playlists | Covenant Hindi Languages Training">
+    <!-- Hero / Intro Header -->
+    <header class="gpa-hero">
+        <div class="gpa-hero-content">
+            <p class="gpa-eyebrow">Our Methodology</p>
+            <h1 class="gpa-title">The Growing Participator Approach (GPA)</h1>
+            <p class="gpa-subtitle">हिंदी और उर्दू · Relational Language Acquisition</p>
+            <p class="gpa-description">
+                Developed by Dr. Greg Thomson, the **Growing Participator Approach (GPA)** is not just a language curriculum; it's a relational framework. Instead of treating language as an academic subject to be memorized, GPA views it as a social world to be entered. You grow as a <strong>participator</strong> in a new community through six structured, highly immersive phases.
+            </p>
+            <div class="gpa-badges">
+                <span class="gpa-badge">6 Phases</span>
+                <span class="gpa-badge">1,500+ Hours</span>
+                <span class="gpa-badge">Relational Learning</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Reference Resources Section -->
+    <section class="gpa-resources-promo">
+        <div class="promo-grid">
+            <div class="promo-card primary">
+                <h3>Official GPA Foundations</h3>
+                <p>Access official GPA resources, articles, and training handbooks directly from the source to deepen your understanding of relational learning.</p>
+                <div class="promo-links">
+                    <a href="https://www.growingparticipation.com" target="_blank" class="promo-btn">
+                        <span>growingparticipation.com</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="https://growingparticipatorapproach.wordpress.com/resources/" target="_blank" class="promo-btn secondary">
+                        <span>Official WordPress Resources</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="promo-card author">
+                <div class="author-meta">
+                    <div class="author-avatar">RH</div>
+                    <div>
+                        <h4>Ryan Harsfield</h4>
+                        <p class="author-role">Teacher Coordinator and Language Learning Advisor, Covenant</p>
+                    </div>
+                </div>
+                <p class="author-quote">
+                    "These playlists are designed to serve as a companion to your daily language practice in Lucknow or online. Each video provides real, actionable activities to guide you through your growth path."
+                </p>
+                <a href="https://www.youtube.com/@HindiUrduGPA" target="_blank" class="youtube-channel-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.5 12 3.5 12 3.5s-7.518 0-9.388.553a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11C4.482 20.5 12 20.5 12 20.5s7.518 0 9.388-.553a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Subscribe on YouTube</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Phases Timeline -->
+    <section class="gpa-timeline-section">
+        <div class="timeline-header">
+            <h2 class="section-title">The 6 Phases of Language Immersion</h2>
+            <p class="section-body">
+                Explore the methodology and access the corresponding instructional playlists curated by our team.
+            </p>
+        </div>
+
+        <div class="gpa-phases-grid">
+            {gpaPhases.map(phase => (
+                <div class="phase-card" style={`--accent-color: ${phase.color}`}>
+                    <div class="phase-badge">Phase {phase.num}</div>
+                    
+                    <div class="phase-meta">
+                        <span class="phase-hours">{phase.hours}</span>
+                        <span class="phase-vocab">{phase.vocab}</span>
+                    </div>
+
+                    <h3 class="phase-title">{phase.title}</h3>
+                    <p class="phase-desc">{phase.desc}</p>
+                    
+                    <div class="phase-activities">
+                        <h4>Key Focus & Activities:</h4>
+                        <ul>
+                            {phase.activities.map(act => (
+                                <li>{act}</li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {phase.playlist ? (
+                        <div class="playlist-cta-box">
+                            <div class="playlist-info">
+                                <span class="playlist-label">Official Playlist:</span>
+                                <span class="playlist-name">{phase.playlist.data.title}</span>
+                            </div>
+                            <a href={phase.playlist.data.link} target="_blank" class="playlist-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                <span>Watch Playlist</span>
+                            </a>
+                        </div>
+                    ) : (
+                        <div class="playlist-cta-box offline">
+                            <span class="offline-text">
+                                {phase.num === 5 ? "Phase 5 focuses on deep native relationships and media engagement." : "Phase 6 represents independent lifelong language growth."}
+                            </span>
+                        </div>
+                    )}
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Embedded YouTube Section -->
+    <section class="gpa-outro-section">
+        <div class="outro-card">
+            <h2>Why Learn with Covenant?</h2>
+            <p>
+                Our directors combine world-class academic certifications with deep practical immersion frameworks. We structure our intensive in-person courses in Lucknow and our online training around the core principles of GPA to ensure you become a confident, culturally sensitive participator in Hindi speaking worlds.
+            </p>
+            <div class="outro-btn-group">
+                <a href="/#programs" class="btn-primary">Explore Programs</a>
+                <a href="/#contact" class="btn-ghost">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+</Layout>
+
+<style>
+    /* HERO */
+    .gpa-hero {
+        background: linear-gradient(135deg, #1C1915 0%, #110F0D 100%);
+        color: #fff;
+        padding: 8rem 4.5rem 5rem;
+        position: relative;
+        overflow: hidden;
+    }
+    .gpa-hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+        background-size: 20px 20px;
+    }
+    .gpa-hero-content {
+        max-width: 800px;
+        position: relative;
+        z-index: 2;
+    }
+    .gpa-eyebrow {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.25rem;
+    }
+    .gpa-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+        line-height: 1.15;
+        margin-bottom: 0.5rem;
+    }
+    .gpa-subtitle {
+        font-size: 1.2rem;
+        color: var(--gold);
+        letter-spacing: 0.05em;
+        margin-bottom: 2rem;
+        font-family: 'Noto Sans Devanagari', sans-serif;
+    }
+    .gpa-description {
+        font-size: 17px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 2.5rem;
+    }
+    .gpa-description strong {
+        color: var(--gold);
+    }
+    .gpa-badges {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+    .gpa-badge {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+    }
+
+    /* PROMO RESOURCES BAR */
+    .gpa-resources-promo {
+        background: var(--cream);
+        padding: 4rem 4.5rem 2rem;
+    }
+    .promo-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 2rem;
+    }
+    .promo-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .promo-card.primary {
+        border-left: 4px solid var(--saffron);
+    }
+    .promo-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+        color: var(--ink);
+    }
+    .promo-card p {
+        font-size: 14.5px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+    .promo-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .promo-btn {
+        background: var(--saffron-light);
+        color: var(--saffron);
+        text-decoration: none;
+        padding: 12px 18px;
+        border-radius: 4px;
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s, transform 0.2s;
+    }
+    .promo-btn:hover {
+        background: rgba(232, 104, 26, 0.15);
+        transform: translateY(-1px);
+    }
+    .promo-btn.secondary {
+        background: rgba(27, 67, 50, 0.06);
+        color: var(--deep-green);
+    }
+    .promo-btn.secondary:hover {
+        background: rgba(27, 67, 50, 0.12);
+    }
+
+    /* AUTHOR CARD */
+    .promo-card.author {
+        border-top: 4px solid var(--gold);
+        background: var(--ink);
+        color: #fff;
+    }
+    .author-meta {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    .author-avatar {
+        width: 48px;
+        height: 48px;
+        background: var(--gold);
+        color: var(--ink);
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .author-meta h4 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+    }
+    .author-role {
+        font-size: 12px;
+        color: var(--gold);
+    }
+    .author-quote {
+        font-style: italic;
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.7) !important;
+        border-left: 2px solid var(--gold);
+        padding-left: 1rem;
+        margin-bottom: 1.5rem !important;
+    }
+    .youtube-channel-btn {
+        background: #FF0000;
+        color: #fff;
+        text-decoration: none;
+        padding: 12px 18px;
+        border-radius: 4px;
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: opacity 0.2s, transform 0.2s;
+    }
+    .youtube-channel-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    /* TIMELINE & PHASES GRID */
+    .gpa-timeline-section {
+        background: #fff;
+        padding: 6rem 4.5rem;
+    }
+    .timeline-header {
+        max-width: 600px;
+        margin-bottom: 4.5rem;
+    }
+    .gpa-phases-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    .phase-card {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2.5rem 2rem;
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        transition: transform 0.2s, box-shadow 0.2s;
+        min-height: 480px;
+        border-top: 4px solid var(--accent-color);
+    }
+    .phase-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(28, 25, 21, 0.05);
+    }
+    .phase-badge {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--accent-color);
+        background: #fff;
+        border: 1px solid var(--border);
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+    .phase-meta {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    .phase-hours, .phase-vocab {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        background: rgba(28,25,21,0.05);
+        border-radius: 3px;
+        color: var(--ink);
+    }
+    .phase-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        color: var(--ink);
+        margin-bottom: 0.75rem;
+    }
+    .phase-desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+    .phase-activities {
+        border-top: 1px dashed var(--border);
+        padding-top: 1.25rem;
+        margin-bottom: 2rem;
+        flex-grow: 1;
+    }
+    .phase-activities h4 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink);
+        margin-bottom: 0.75rem;
+    }
+    .phase-activities ul {
+        list-style: none;
+        display: grid;
+        gap: 0.5rem;
+    }
+    .phase-activities li {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.4;
+        position: relative;
+        padding-left: 1rem;
+    }
+    .phase-activities li::before {
+        content: '•';
+        position: absolute;
+        left: 0;
+        color: var(--accent-color);
+        font-weight: bold;
+    }
+
+    /* PLAYLIST BOX */
+    .playlist-cta-box {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    .playlist-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .playlist-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+    }
+    .playlist-name {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink);
+        line-height: 1.3;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .playlist-btn {
+        background: var(--accent-color);
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        transition: opacity 0.2s;
+    }
+    .playlist-btn:hover {
+        opacity: 0.9;
+    }
+    .playlist-cta-box.offline {
+        background: rgba(28,25,21,0.03);
+        border: 1px dashed var(--border);
+        justify-content: center;
+        align-items: center;
+        min-height: 70px;
+    }
+    .offline-text {
+        font-size: 11.5px;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    /* OUTRO CALLOUT */
+    .gpa-outro-section {
+        background: var(--cream);
+        padding: 0 4.5rem 6rem;
+    }
+    .outro-card {
+        background: var(--deep-green);
+        color: #fff;
+        padding: 4rem;
+        border-radius: 6px;
+        text-align: center;
+        max-width: 1000px;
+        margin: 0 auto;
+        box-shadow: 0 10px 30px rgba(27, 67, 50, 0.15);
+    }
+    .outro-card h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        color: var(--gold);
+    }
+    .outro-card p {
+        font-size: 16px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 700px;
+        margin: 0 auto 2.5rem;
+    }
+    .outro-btn-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+        .gpa-hero {
+            padding: 6rem 2rem 4rem;
+        }
+        .gpa-resources-promo, .gpa-timeline-section, .gpa-outro-section {
+            padding: 4rem 2rem;
+        }
+        .promo-grid {
+            grid-template-columns: 1fr;
+        }
+        .gpa-phases-grid {
+            grid-template-columns: 1fr;
+        }
+        .phase-card {
+            min-height: auto;
+        }
+        .outro-card {
+            padding: 3rem 1.5rem;
+        }
+    }
+</style>

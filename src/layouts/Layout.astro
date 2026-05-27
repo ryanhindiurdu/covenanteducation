@@ -1,0 +1,187 @@
+---
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+		<title>{title}</title>
+	</head>
+	<body>
+        <nav>
+            <div class="logo">
+                <span class="logo-en">Covenant Hindi Languages Training</span>
+                <span class="logo-hi">कोवेनेंट हिंदी भाषा प्रशिक्षण</span>
+            </div>
+            <ul>
+                <li><a href="/#programs">Programs</a></li>
+                <li><a href="/gpa">GPA Method</a></li>
+                <li><a href="/#resources">Resources</a></li>
+                <li><a href="/#about">About</a></li>
+                <li><a href="#contact" class="nav-cta">Enrol Now</a></li>
+            </ul>
+        </nav>
+
+		<slot />
+
+        <footer>
+            <div>
+                <p class="footer-logo">Covenant Hindi Languages Training</p>
+                <p class="footer-hi">कोवेनेंट हिंदी भाषा प्रशिक्षण · Est. 2021</p>
+            </div>
+            <p class="footer-copy">© 2026 Covenant Hindi Languages Training · Lucknow, India</p>
+        </footer>
+	</body>
+</html>
+
+<style is:global>
+  :root {
+    --saffron: #E8681A;
+    --saffron-light: #FDF0E7;
+    --deep-green: #1B4332;
+    --gold: #C9943A;
+    --cream: #FAF7F2;
+    --ink: #1C1915;
+    --muted: #6B6560;
+    --border: rgba(28,25,21,0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+  /* NAV */
+  nav { background: var(--ink); padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { display: flex; flex-direction: column; line-height: 1; }
+  .logo-en { font-family: 'Playfair Display', serif; color: #fff; font-size: 15px; letter-spacing: 0.03em; }
+  .logo-hi { font-family: 'Noto Sans Devanagari', sans-serif; color: var(--gold); font-size: 13px; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13.5px; font-weight: 400; letter-spacing: 0.03em; transition: color 0.2s; }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta { background: var(--saffron); color: #fff !important; padding: 8px 18px; border-radius: 4px; font-weight: 500 !important; }
+
+  /* HERO */
+  .hero { min-height: 88vh; display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); overflow: hidden; }
+  .hero-left { padding: 7rem 4rem 7rem 4.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 4vw, 4rem); color: #fff; line-height: 1.1; margin-bottom: 0.5rem; }
+  .hero-title-hi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--gold); line-height: 1.4; margin-bottom: 2rem; font-weight: 400; }
+  .hero-body { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.8; max-width: 440px; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--saffron); color: #fff; padding: 14px 28px; border-radius: 4px; text-decoration: none; font-weight: 500; font-size: 15px; display: inline-block; transition: opacity 0.2s; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); padding: 14px 28px; border-radius: 4px; text-decoration: none; font-size: 15px; transition: border-color 0.2s; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); }
+  .hero-right { position: relative; background: linear-gradient(135deg, #2D241E 0%, #1C1915 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
+  .hero-pattern { position: absolute; inset: 0; opacity: 0.06; background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%); background-size: 20px 20px; }
+  .hero-card { position: relative; z-index: 2; text-align: center; padding: 3rem; }
+  .hero-script { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 7rem; color: var(--gold); opacity: 0.9; line-height: 1; display: block; margin-bottom: 1rem; }
+  .hero-script-urdu { font-size: 5rem; color: rgba(255,255,255,0.4); display: block; direction: rtl; }
+  .hero-since { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 2rem; }
+
+  /* STATS BAR */
+  .stats-bar { background: var(--saffron); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat-item { padding: 2rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.2); }
+  .stat-item:last-child { border: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fff; font-weight: 700; display: block; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.8); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4.5rem; }
+  .section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--ink); line-height: 1.2; margin-bottom: 1.5rem; }
+  .section-body { font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 600px; }
+
+  /* PROGRAMS */
+  .programs { background: #fff; }
+  .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3rem; }
+  .program-card { background: var(--cream); padding: 2.5rem 2rem; position: relative; transition: background 0.2s; cursor: default; }
+  .program-card:hover { background: var(--saffron-light); }
+  .program-icon { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 2.5rem; color: var(--saffron); margin-bottom: 1.5rem; display: block; }
+  .program-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--ink); }
+  .program-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .program-tag { display: inline-block; margin-top: 1.25rem; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saffron); font-weight: 500; }
+
+  /* WHY US */
+  .why { background: var(--cream); display: flex; flex-direction: column; }
+  .why-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; }
+  .why-feat { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .why-feat-dot { width: 36px; height: 36px; background: var(--saffron-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .why-feat-dot span { font-family: 'Noto Sans Devanagari'; color: var(--saffron); font-size: 14px; font-weight: 600; }
+  .why-feat-text h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .why-feat-text p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* RESOURCES */
+  .resources { background: #fff; }
+  .resources-tabs { display: flex; gap: 0; margin: 2rem 0 2.5rem; border-bottom: 1px solid var(--border); }
+  .tab { padding: 10px 20px; font-size: 14px; border-bottom: 2px solid transparent; cursor: pointer; color: var(--muted); margin-bottom: -1px; }
+  .tab.active { color: var(--saffron); border-bottom-color: var(--saffron); font-weight: 500; }
+  .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .resource-card { border: 1px solid var(--border); border-radius: 2px; overflow: hidden; }
+  .resource-thumb { background: var(--ink); height: 140px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .resource-thumb-text { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 3rem; color: rgba(201,148,58,0.5); }
+  .resource-thumb-play { position: absolute; width: 44px; height: 44px; background: rgba(232,104,26,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .resource-thumb-play::after { content: ''; border-style: solid; border-width: 9px 0 9px 16px; border-color: transparent transparent transparent #fff; margin-left: 3px; }
+  .resource-info { padding: 1rem; }
+  .resource-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saffron); font-weight: 600; }
+  .resource-title { font-size: 14px; font-weight: 500; margin: 4px 0 6px; line-height: 1.4; }
+  .resource-meta { font-size: 12px; color: var(--muted); }
+
+  /* CMS CALLOUT */
+  .cms-bar { background: var(--deep-green); padding: 1.5rem 4.5rem; display: flex; align-items: center; justify-content: space-between; }
+  .cms-text { color: rgba(255,255,255,0.8); font-size: 14px; }
+  .cms-text strong { color: #fff; }
+  .cms-link { font-size: 13px; color: var(--gold); text-decoration: none; border: 1px solid rgba(201,148,58,0.4); padding: 7px 16px; border-radius: 3px; transition: background 0.2s; }
+  .cms-link:hover { background: rgba(201,148,58,0.1); }
+
+  /* TEAM */
+  .team { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; padding-top: 5rem; }
+  .founder-card { background: #fff; border: 1px solid var(--border); padding: 2.5rem; }
+  .founder-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 1.25rem; }
+  .founder-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 2px; }
+  .founder-role { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1rem; }
+  .founder-bio { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .founder-langs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.25rem; }
+  .lang-pill { background: var(--saffron-light); color: var(--saffron); font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+
+  /* CULTURE INFO BOX */
+  .culture-highlight { background: #fff; border-left: 4px solid var(--gold); padding: 2rem; margin-top: 2.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+  .culture-highlight h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.5rem; }
+  .culture-highlight p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* LOCATION */
+  .location { background: var(--ink); color: #fff; text-align: center; }
+  .location .section-title { color: #fff; }
+  .location .section-body { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+  .location-details { display: inline-flex; gap: 3rem; margin-top: 1rem; }
+  .loc-item { text-align: left; }
+  .loc-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .loc-val { font-size: 15px; color: rgba(255,255,255,0.8); }
+
+  /* FOOTER */
+  footer { background: #0E0D0B; padding: 3rem 4.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Playfair Display', serif; color: rgba(255,255,255,0.5); font-size: 14px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-hi { font-family: 'Noto Sans Devanagari'; color: var(--gold); font-size: 13px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 280px; }
+    .hero-left { padding: 4rem 2rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 4rem 2rem; }
+    .programs-grid, .resources-grid, .why-features { grid-template-columns: 1fr; }
+    .team { grid-template-columns: 1fr; gap: 2.5rem; }
+    .why { gap: 1.5rem; }
+    .cms-bar { flex-direction: column; gap: 1rem; padding: 1.5rem 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .location-details { flex-direction: column; gap: 1rem; }
+  }
+</style>

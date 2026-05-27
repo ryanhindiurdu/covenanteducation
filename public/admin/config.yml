@@ -1,0 +1,60 @@
+backend:
+  name: git-gateway
+  branch: main # Branch to update (optional; defaults to master)
+
+local_backend: true
+
+media_folder: "public/images" # Media files will be stored in the repo under public/images
+public_folder: "/images" # The src attribute for uploaded media will begin with /images
+
+collections:
+  - name: "programs"
+    label: "Programs & Courses"
+    folder: "src/content/programs"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Icon (Hindi Character)", name: "icon", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Tag", name: "tag", widget: "string"}
+      - {label: "Body", name: "body", widget: "markdown"}
+      
+  - name: "resources"
+    label: "Learning Resources"
+    folder: "src/content/resources"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Resource Type", name: "type", widget: "select", options: ["Video", "PDF", "Podcast", "Playlist"]}
+      - {label: "Level", name: "level", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "All Levels"]}
+      - {label: "Author", name: "author", widget: "string"}
+      - {label: "Duration / Pages", name: "meta_info", widget: "string"}
+      - {label: "Thumbnail Text", name: "thumbnail_text", widget: "string", required: false}
+      - {label: "Link URL", name: "link", widget: "string", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  - name: "posts"
+    label: "Blog Posts"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Featured Image", name: "thumbnail", widget: "image", required: false}
+      - {label: "Body", name: "body", widget: "markdown"}
+
+  - name: "teachers"
+    label: "Teachers & Staff"
+    folder: "src/content/teachers"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Name", name: "title", widget: "string"}
+      - {label: "Role", name: "role", widget: "string"}
+      - {label: "Initials", name: "initials", widget: "string"}
+      - {label: "Avatar Image", name: "image", widget: "image", required: false}
+      - {label: "Bio", name: "bio", widget: "text"}
+      - {label: "Languages", name: "languages", widget: "list"}

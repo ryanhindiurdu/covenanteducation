@@ -1,0 +1,9 @@
+# Query: 2 CELTAs + 1 DELTA
+# ContextLines: 1
+
+1 result - 1 file
+
+src/pages/index.astro:
+  90  					<div class="why-feat-text">
+  91: 						<h4>20+ Years of Cross-Cultural Teaching</h4>
+  92  						<p>Teaching students coming from and going across the world.</p>

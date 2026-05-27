@@ -1,0 +1,227 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+let programs = (await getCollection('programs')).sort((a, b) => a.id.localeCompare(b.id));
+let resources = await getCollection('resources');
+let teachers = await getCollection('teachers');
+
+// Fallbacks so the site doesn't look empty before CMS content is added
+if (programs.length === 0) {
+    programs = [
+        { data: { icon: 'अ', title: 'Hindi for Beginners', description: 'Script, sounds, and survival phrases. Build your foundation in Devanagari and spoken Hindi from day one.', tag: '→ Online & In-Person' } },
+        { data: { icon: 'उ', title: 'Urdu Language Track', description: 'Learn Nastaliq script, formal vocabulary, and the rich literary tradition of Urdu in its spiritual home.', tag: '→ In-Person · Lucknow' } },
+        { data: { icon: 'व', title: 'Conversational Hindi', description: 'Designed for intermediate learners who want fluency. Focus on culture, real dialogue, and local context.', tag: '→ Flexible Schedule' } },
+        { data: { icon: 'ब', title: 'Business Hindi', description: 'Professional vocabulary, email writing, and meeting language for those working or investing in India.', tag: '→ Corporate Packages' } },
+        { data: { icon: 'स', title: 'Intensive Immersion', description: 'Full-day structured learning combined with guided cultural experiences across Lucknow\'s heritage sites.', tag: '→ 4–12 Week Courses' } },
+        { data: { icon: 'ट', title: 'Translation Services', description: 'Professional Hindi ↔ Urdu ↔ English translation using native speakers to preserve meaning and nuance.', tag: '→ All Applications' } },
+    ] as any;
+}
+
+if (resources.length === 0) {
+    resources = [
+        { data: { type: 'Video', level: 'Beginner', title: 'Hindi Script in 30 Minutes: Devanagari for Absolute Beginners', meta_info: '18 min', author: 'Bobby Das', thumbnail_text: 'अ आ इ' } },
+        { data: { type: 'Video', level: 'Beginner', title: 'Your First 100 Words in Urdu: Nastaliq Script Intro', meta_info: '22 min', author: 'Bina Das', thumbnail_text: 'نمستے' } },
+        { data: { type: 'PDF', level: 'Intermediate', title: 'Hindi Grammar Reference Sheet: Verbs, Cases & Postpositions', meta_info: '12 pages', author: 'Free download', thumbnail_text: 'हिंदी व्याकरण' } },
+    ] as any;
+}
+
+if (teachers.length === 0) {
+    teachers = [
+        { data: { title: 'Irwin Amit Das (Bobby)', role: 'Co-Founder & Director', initials: 'ID', bio: "Founder of Bobby IELTS with 20+ years of experience teaching IELTS and TOEFL. Trained by the British Council (UK) and ETS (USA), and a nodal partner with IDP Australia.", languages: ['Hindi', 'Urdu', 'English'] } },
+        { data: { title: 'Bina Das', role: 'Co-Founder & Director', initials: 'BD', bio: "CELTA certified with a Masters Degree and extensive experience in multilingual learning environments across India and internationally.", languages: ['Hindi', 'English'] } },
+    ] as any;
+}
+---
+
+<Layout title="Covenant Hindi Languages Training | Lucknow">
+	<section class="hero">
+		<div class="hero-left">
+			<p class="hero-eyebrow">Lucknow, India · Est. 2021</p>
+			<h1 class="hero-title">Learn Hindi in the<br>Heart of India</h1>
+			<p class="hero-title-hi">भारत के दिल में हिंदी सीखें</p>
+			<p class="hero-body">Expert language training for foreigners — combining 20+ years of experience, cultural immersion, and internationally recognised methodology in one of India's most storied cities.</p>
+			<div class="hero-btns">
+				<a href="#programs" class="btn-primary">Explore Programs</a>
+				<a href="#resources" class="btn-ghost">Watch Intro Video</a>
+			</div>
+		</div>
+		<div class="hero-right" style="background-image: url('/images/lucknow_hero.png');">
+			<div class="hero-pattern"></div>
+			<div class="hero-card" style="background: rgba(28,25,21,0.7); backdrop-filter: blur(10px); border-radius: 8px; padding: 2rem;">
+				<span class="hero-script">हिंदी</span>
+				<span class="hero-script">भाषा</span>
+				<p class="hero-since">Teaching the world · Many countries</p>
+			</div>
+		</div>
+	</section>
+
+	<div class="stats-bar">
+		<div class="stat-item"><span class="stat-num">100+</span><span class="stat-label">Students Taught</span></div>
+		<div class="stat-item"><span class="stat-num">5+</span><span class="stat-label">Countries</span></div>
+		<div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Years Experience</span></div>
+		<div class="stat-item"><span class="stat-num">4</span><span class="stat-label">Languages Spoken</span></div>
+	</div>
+
+	<section class="programs" id="programs">
+		<p class="section-eyebrow">What We Offer</p>
+		<h2 class="section-title">Programs for Every Goal</h2>
+		<p class="section-body">Whether you're arriving in Lucknow for months or joining us online from abroad, we have a learning path that fits your pace and purpose.</p>
+		<div class="programs-grid">
+            {programs.map(p => (
+                <div class="program-card">
+                    <span class="program-icon">{p.data.icon || '•'}</span>
+                    <h3 class="program-name">{p.data.title}</h3>
+                    <p class="program-desc">{p.data.description}</p>
+                    <span class="program-tag">{p.data.tag}</span>
+                </div>
+            ))}
+		</div>
+	</section>
+
+	<section class="why">
+		<div>
+			<p class="section-eyebrow">Why Covenant</p>
+			<h2 class="section-title">Internationally Trained,<br>Deeply Local</h2>
+			<p class="section-body">Our staff combines experience in IELTS, TOEFL, and GPA teaching methodology to bring a customized experience to your Hindi learning journey.</p>
+			<div class="why-features" style="margin-top: 2.5rem;">
+				<div class="why-feat">
+					<div class="why-feat-dot"><span>२</span></div>
+					<div class="why-feat-text">
+						<h4>20+ Years of Language Training</h4>
+						<p>Teaching students going and coming from across the world.</p>
+					</div>
+				</div>
+				<div class="why-feat">
+					<div class="why-feat-dot"><span>म</span></div>
+					<div class="why-feat-text">
+						<h4>Using the Best of Academia & Practice</h4>
+						<p>Academic depth from University-level Hindi-Urdu Curriculums combined with practical teaching experience in multilingual environments.</p>
+					</div>
+				</div>
+				<div class="why-feat">
+					<div class="why-feat-dot"><span>ल</span></div>
+					<div class="why-feat-text">
+						<h4>Lucknow: The Hindi heartland</h4>
+						<p>Learn where Urdu poetry was born and Hindi is spoken at its most refined — full cultural immersion included.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</section>
+
+	<section class="resources" id="resources">
+		<p class="section-eyebrow">Learning Resources</p>
+		<h2 class="section-title">Free Hindi Learning Materials</h2>
+		<p class="section-body">These videos provide the basis for our in class language programs. Get a preview here.</p>
+		<div class="resources-tabs">
+			<div class="tab active" data-filter="all">All Resources</div>
+			<div class="tab" data-filter="Video">Videos</div>
+			<div class="tab" data-filter="PDF">PDFs & Guides</div>
+			<div class="tab" data-filter="Podcast">Podcast</div>
+			<div class="tab" data-filter="Playlist">Playlists</div>
+		</div>
+		<div class="resources-grid" id="resources-grid">
+            {resources.map(r => (
+                <a href={r.data.link || '#'} target={r.data.link ? "_blank" : "_self"} class="resource-card" data-type={r.data.type} style="text-decoration: none; color: inherit; display: block;">
+                    <div class="resource-thumb" style={r.data.type === 'PDF' ? "background-image:url('/images/hindi_learning.png'); background-size: cover; align-items: flex-start; padding: 1.5rem;" : r.data.type === 'Video' ? "background:#1B3A2A;" : r.data.type === 'Playlist' ? "background:#2b1b3a;" : "background:var(--ink);"}>
+                        {r.data.type === 'PDF' && (
+                            <div style="background: rgba(0,0,0,0.5); padding: 8px; border-radius: 4px;">
+                                <span style="font-size: 12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-family:'DM Sans';">PDF Guide</span>
+                                <span class="resource-thumb-text" style="font-size:2rem; margin-top:4px; display:block; color:#fff;">{r.data.thumbnail_text || "📄"}</span>
+                            </div>
+                        )}
+                        {r.data.type === 'Video' && (
+                            <>
+                                <span class="resource-thumb-text" style="color:rgba(201,148,58,0.5);">{r.data.thumbnail_text || "▶"}</span>
+                                <div class="resource-thumb-play"></div>
+                            </>
+                        )}
+                        {r.data.type === 'Playlist' && (
+                            <span class="resource-thumb-text" style="color:rgba(148,148,201,0.5);">{r.data.thumbnail_text || "☰▶"}</span>
+                        )}
+                        {r.data.type === 'Podcast' && (
+                            <span class="resource-thumb-text" style="color:rgba(201,148,58,0.5);">{r.data.thumbnail_text || "🎙️"}</span>
+                        )}
+                    </div>
+                    <div class="resource-info">
+                        <p class="resource-tag">{r.data.type} · {r.data.level}</p>
+                        <p class="resource-title">{r.data.title}</p>
+                        <p class="resource-meta">{r.data.meta_info} · {r.data.author}</p>
+                    </div>
+                </a>
+            ))}
+		</div>
+	</section>
+
+
+
+	<section class="team" id="about">
+		<div>
+			<p class="section-eyebrow">Our Staff</p>
+			<h2 class="section-title">Meet the Team</h2>
+			<p class="section-body">Founded in 2021, Covenant Hindi Languages Training is the result of a lifetime of language learning and a shared passion for connecting India with the world.</p>
+			
+			<div class="culture-highlight">
+				<h4>The City of Adab</h4>
+				<p>Studying with us means immersing yourself in the famous <strong>Ganga-Jamuni Tehzeeb</strong>—a centuries-old tradition of communal harmony and cultural synthesis. Lucknow is the heartbeat of the <em>Awadhi</em> dialect and the courtly refinement of <em>Urdu</em>. Here, language is not just spoken; it is an art form rooted in <em>tehzeeb</em> (etiquette and grace).</p>
+			</div>
+		</div>
+		<div style="display: grid; gap: 1.5rem;">
+            {teachers.map(t => (
+                <div class="founder-card">
+                    <div class="founder-avatar" style={t.data.image ? `background-image: url('${t.data.image}'); background-size: cover; background-position: center; color: transparent;` : ""}>{t.data.initials}</div>
+                    <h3 class="founder-name">{t.data.title}</h3>
+                    <p class="founder-role">{t.data.role}</p>
+                    <p class="founder-bio">{t.data.bio}</p>
+                    {t.data.languages && t.data.languages.length > 0 && (
+                        <div class="founder-langs">
+                            {t.data.languages.map(lang => (
+                                <span class="lang-pill">{lang}</span>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            ))}
+		</div>
+	</section>
+
+	<section class="location" id="contact">
+		<p class="section-eyebrow">Find Us</p>
+		<h2 class="section-title">Study in Lucknow</h2>
+		<p class="section-body">Lucknow is one of India's most culturally rich cities — the birthplace of Urdu poetry, classical dance, and refined Awadhi culture. There is no better place on earth to learn Hindi and Urdu.</p>
+		<div class="location-details">
+			<div class="loc-item"><p class="loc-label">City</p><p class="loc-val">Lucknow, Uttar Pradesh</p></div>
+			<div class="loc-item"><p class="loc-label">Country</p><p class="loc-val">India</p></div>
+			<div class="loc-item"><p class="loc-label">Also Available</p><p class="loc-val">Online · Worldwide</p></div>
+			<div class="loc-item"><p class="loc-label">Contact</p><p class="loc-val">Enquire via form →</p></div>
+		</div>
+	</section>
+</Layout>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.tab');
+        const cards = document.querySelectorAll('.resource-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                // Add active to clicked tab
+                tab.classList.add('active');
+
+                const filterType = tab.getAttribute('data-filter');
+
+                cards.forEach((card: any) => {
+                    if (filterType === 'all' || card.getAttribute('data-type') === filterType) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
